@@ -5,17 +5,19 @@ edition = "2024"
 publish = false
 
 [[bin]]
-name = "hola"
-path = "src/hola.rs"
+name = "figuras"
+path = "src/main.rs"
 
 [dependencies]
 gpui = "0.3.0"
 gpui_platform = { version = "0.3.0", default-features = false }
 wasm-bindgen = "0.2"
 
+[target.'cfg(target_family = "wasm")'.dependencies]
+web-sys = { version = "0.3", features = ["Window", "Location"] }
+
 [profile.release]
 opt-level = "z"
 lto = true
 codegen-units = 1
-strip = true
 panic = "abort"
