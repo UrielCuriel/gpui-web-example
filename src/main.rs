@@ -12,11 +12,12 @@ use gpui::{App, Bounds, Context, Hsla, Window, WindowBounds, WindowOptions, div,
 struct Contador {
     clics: u32,
     colores: Colores,
+    textos: Textos,
 }
 
 impl Render for Contador {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let c = self.colores;
+        let (c, t) = (self.colores, self.textos);
         div()
             .size_full()
             .flex()
@@ -39,19 +40,14 @@ impl Render for Contador {
                     .text_color(gpui::white())
                     .text_sm()
                     .cursor_pointer()
-                    .child("Sumar uno")
+                    .child(t.sumar)
                     // Cambiar el struct y avisar: GPUI dibuja el siguiente cuadro.
                     .on_click(cx.listener(|this, _, _, cx| {
                         this.clics += 1;
                         cx.notify();
                     })),
             )
-            .child(
-                div()
-                    .text_xs()
-                    .text_color(c.secundario)
-                    .child("Rust compilado a WebAssembly, dibujado con GPUI"),
-            )
+            .child(div().text_xs().text_color(c.secundario).child(t.pie))
     }
 }
 
@@ -79,7 +75,29 @@ impl Colores {
     }
 }
 
-fn run(app: gpui::Application, colores: Colores) {
+/// Los textos en el idioma del post que incrusta el ejemplo.
+#[derive(Clone, Copy)]
+struct Textos {
+    sumar: &'static str,
+    pie: &'static str,
+}
+
+impl Textos {
+    fn de(idioma: &str) -> Self {
+        match idioma {
+            "en" => Textos {
+                sumar: "Add one",
+                pie: "Rust compiled to WebAssembly, drawn with GPUI",
+            },
+            _ => Textos {
+                sumar: "Sumar uno",
+                pie: "Rust compilado a WebAssembly, dibujado con GPUI",
+            },
+        }
+    }
+}
+
+fn run(app: gpui::Application, colores: Colores, textos: Textos) {
     app.run(move |cx: &mut App| {
         cx.text_system()
             .add_fonts(vec![Cow::Borrowed(include_bytes!(
@@ -92,7 +110,13 @@ fn run(app: gpui::Application, colores: Colores) {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
                 ..Default::default()
             },
-            move |_, cx| cx.new(|_| Contador { clics: 0, colores }),
+            move |_, cx| {
+                cx.new(|_| Contador {
+                    clics: 0,
+                    colores,
+                    textos,
+                })
+            },
         )
         .detach_and_log_err(cx);
         cx.activate(true);
@@ -101,7 +125,11 @@ fn run(app: gpui::Application, colores: Colores) {
 
 #[cfg(not(target_family = "wasm"))]
 fn main() {
-    run(gpui_platform::application(), Colores::de("oscuro"));
+    run(
+        gpui_platform::application(),
+        Colores::de("oscuro"),
+        Textos::de("es"),
+    );
 }
 
 #[cfg(target_family = "wasm")]
@@ -116,5 +144,14 @@ pub fn start() {
     } else {
         "oscuro"
     };
-    run(gpui_platform::single_threaded_web(), Colores::de(tema));
+    let idioma = if busqueda.contains("idioma=en") {
+        "en"
+    } else {
+        "es"
+    };
+    run(
+        gpui_platform::single_threaded_web(),
+        Colores::de(tema),
+        Textos::de(idioma),
+    );
 }

@@ -17,7 +17,7 @@ cargo install wasm-bindgen-cli --version 0.2.130
 ./build.sh
 ```
 
-`dist/` queda lista para servirse como sitio estático. La página acepta `?tema=claro` u `?tema=oscuro`.
+`dist/` queda lista para servirse como sitio estático. La página acepta `?tema=claro` u `?tema=oscuro`, y `?idioma=en` para los textos en inglés (español por omisión).
 
 Usa el modo de un solo hilo de GPUI (`gpui_platform::single_threaded_web()`), que corre en Rust estable y no
 necesita los encabezados `COOP`/`COEP` del modo con varios hilos.
