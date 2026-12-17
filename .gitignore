@@ -1,4 +1,3 @@
 /target
 /dist
-/fonts/*
-!/fonts/README.md
+/fonts/*.ttf

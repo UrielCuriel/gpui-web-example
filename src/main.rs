@@ -51,6 +51,11 @@ fn run(app: gpui::Application, figura: Figura, tema: Tema) {
             .add_fonts(vec![
                 Cow::Borrowed(include_bytes!("../fonts/n27-regular.ttf")),
                 Cow::Borrowed(include_bytes!("../fonts/n27-bold.ttf")),
+                Cow::Borrowed(include_bytes!("../fonts/swiza-regular.ttf")),
+                Cow::Borrowed(include_bytes!(
+                    "../fonts/monaspace/MonaspaceNeon-Regular.otf"
+                )),
+                Cow::Borrowed(include_bytes!("../fonts/monaspace/MonaspaceNeon-Bold.otf")),
             ])
             .expect("no se pudieron cargar las fuentes");
         cx.set_global(tema);
