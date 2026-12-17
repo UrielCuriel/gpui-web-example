@@ -5,7 +5,7 @@ edition = "2024"
 publish = false
 
 [[bin]]
-name = "figuras"
+name = "ejemplo"
 path = "src/main.rs"
 
 [dependencies]

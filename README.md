@@ -1,29 +1,27 @@
 # gpui-web-example
 
-Figuras del post "Al migrar de lenguaje, la arquitectura también tiene que cambiar" de
-[urielcuriel.dev](https://urielcuriel.dev), dibujadas con Rust y [GPUI](https://github.com/zed-industries/gpui)
-y compiladas a WebAssembly.
+El ejemplo del post "Al migrar de lenguaje, la arquitectura también tiene que cambiar" de
+[urielcuriel.dev](https://urielcuriel.dev): una vista de [GPUI](https://github.com/zed-industries/gpui) cuyo
+estado es un struct normal de Rust, compilada a WebAssembly y dibujada en el navegador.
+
+Todo el código está en [`src/main.rs`](src/main.rs).
 
 ## Compilar
 
-Requiere Rust estable reciente (GPUI sigue la última versión estable) y `wasm-bindgen-cli` en la misma
-versión que `wasm-bindgen` en `Cargo.lock`.
+Requiere Rust estable reciente (GPUI sigue la última versión estable), el target de WebAssembly y
+`wasm-bindgen-cli` en la misma versión que `wasm-bindgen` en `Cargo.lock`. `wasm-opt` es opcional.
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo build --release --target wasm32-unknown-unknown --bin figuras
-wasm-bindgen --target web --out-dir dist --no-typescript target/wasm32-unknown-unknown/release/figuras.wasm
-cp web.html dist/index.html
+cargo install wasm-bindgen-cli --version 0.2.130
+./build.sh
 ```
 
-Se usa el modo de un solo hilo de GPUI (`gpui_platform::single_threaded_web()`), que corre en Rust estable y no
+`dist/` queda lista para servirse como sitio estático. La página acepta `?tema=claro` u `?tema=oscuro`.
+
+Usa el modo de un solo hilo de GPUI (`gpui_platform::single_threaded_web()`), que corre en Rust estable y no
 necesita los encabezados `COOP`/`COEP` del modo con varios hilos.
 
-## Figuras
+## Fuente
 
-Un solo binario; la página elige la figura con `?figura=niveles|esqueletos|unsafe` y el tema con
-`?tema=claro|oscuro`.
-
-- `niveles`: los tres niveles de una migración y hasta dónde llegó cada caso (Bun, Laravel, GPUI).
-- `esqueletos`: el proyecto que genera Laravel en PHP, Rust y Go, pieza por pieza.
-- `unsafe`: el `unsafe` de Bun desde julio, en conteo absoluto y por tamaño del código.
+Monaspace Neon de GitHub, en OTF tal como se publica, con su licencia SIL OFL 1.1 (`fonts/monaspace/`).

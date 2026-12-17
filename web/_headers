@@ -1,0 +1,4 @@
+/*
+  Content-Security-Policy: frame-ancestors 'self' https://urielcuriel.dev https://*--new-uc.netlify.app
+/*.wasm
+  Cache-Control: public, max-age=604800
